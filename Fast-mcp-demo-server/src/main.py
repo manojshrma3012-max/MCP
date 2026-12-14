@@ -83,5 +83,21 @@ def get_expanses_by_date_range(start_date: str, end_date: str) -> list[dict]:
         }
         for row in rows
     ]
+def summarize_expenses_by_date_range(start_date: str, end_date: str) -> dict:
+    """Summarizes expenses within a specified date range."""
+    conn = sqlite3.connect(DATABASE_PATH)
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT category, SUM(amount) FROM expenses
+        WHERE date BETWEEN ? AND ?
+        GROUP BY category
+    ''', (start_date, end_date))
+    total_amount = cursor.fetchone()[0] or 0.0
+    conn.close()
+    return {
+        "start_date": start_date,
+        "end_date": end_date,
+        "total_amount": total_amount
+    }
 if __name__ == "__main__":
     mcp.run()
