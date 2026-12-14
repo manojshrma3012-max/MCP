@@ -1,4 +1,5 @@
 import os
+from envs.myenv.Lib import json
 from fastmcp import FastMCP
 import sqlite3
 DATABASE_PATH = os.path.join(os.path.dirname(__file__), "data.db")
@@ -99,5 +100,12 @@ def summarize_expenses_by_date_range(start_date: str, end_date: str) -> dict:
         "end_date": end_date,
         "total_amount": total_amount
     }
+
+@mcp.prompt
+def categories():
+    """Read fresh each time so you can add new categories without restarting the server."""
+    with open("categories.json", "r") as f:
+        return json.load(f)
+
 if __name__ == "__main__":
     mcp.run()
