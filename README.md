@@ -34,9 +34,9 @@ The project explores how MCP standardizes communication between AI applications 
 ## Tech Stack
 
 - Model Context Protocol (MCP)
-- [Add your programming language]
-- [Add your database]
-- [Add your database library/ORM]
+- Python
+- Sqlite
+
 
 ## Available MCP Tools
 
