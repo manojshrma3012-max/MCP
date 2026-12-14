@@ -21,9 +21,11 @@ def init_db():
     conn.commit()
     conn.close()
 
+init_db()    
+
 
 @mcp.tool
-def add_expense(date: str, amount: float, category: str, subcategory: str = ' ', note: str = ' ') -> None:
+def add_expense(date: str, amount: float, category: str, subcategory: str = ' ', note: str = ' ') -> dict:
     """Adds a new expense to the database."""
     conn = sqlite3.connect(DATABASE_PATH)
     cursor = conn.cursor()
@@ -38,3 +40,28 @@ def add_expense(date: str, amount: float, category: str, subcategory: str = ' ',
         "message": "Expense added successfully.",
         "id": cursor.lastrowid
     }    
+
+@mcp.tool
+def get_expenses() -> list[dict]:
+    """Retrieves all expenses from the database."""
+    conn = sqlite3.connect(DATABASE_PATH)
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM expenses')
+    rows = cursor.fetchall()
+    conn.close()
+    return [
+        {
+            "id": row[0],
+            "date": row[1],
+            "amount": row[2],
+            "category": row[3],
+            "subcategory": row[4],
+            "note": row[5]
+        }
+        for row in rows
+    ]
+
+
+
+if __name__ == "__main__":
+    mcp.run()
