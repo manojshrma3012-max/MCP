@@ -62,6 +62,26 @@ def get_expenses() -> list[dict]:
     ]
 
 
-
+def get_expanses_by_date_range(start_date: str, end_date: str) -> list[dict]:
+    """Retrieves expenses within a specified date range."""
+    conn = sqlite3.connect(DATABASE_PATH)
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT * FROM expenses
+        WHERE date BETWEEN ? AND ?
+    ''', (start_date, end_date))
+    rows = cursor.fetchall()
+    conn.close()
+    return [
+        {
+            "id": row[0],
+            "date": row[1],
+            "amount": row[2],
+            "category": row[3],
+            "subcategory": row[4],
+            "note": row[5]
+        }
+        for row in rows
+    ]
 if __name__ == "__main__":
     mcp.run()
